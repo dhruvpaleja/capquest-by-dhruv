@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much do I keep after this round? Free round simulator (CapQuest concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101828;--ink2:#344054;--mute:#667085;--blue:#146EF5;--blue2:#2565C8;--sky:#E6F0FF;--bg:#F2F4F7;--lilac:#C9B3FD;--line:#E4E7EC;--green:#12B76A;--amber:#F79009}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue2)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--blue) 0 70%,var(--lilac) 70% 100%);display:inline-block;-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+.by{font-size:13px;color:var(--mute)}
+.hero{background:var(--sky);padding:46px 0 52px}
+.tag{display:inline-block;background:#fff;color:var(--blue2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.035em;margin:16px 0 10px;font-weight:700;max-width:980px}
+h1 span{color:var(--blue)}
+.lede{font-size:19px;color:var(--ink2);max-width:760px;margin:0}
+.ba{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:30px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(16,24,40,.07);overflow:hidden;display:flex;flex-direction:column}
+.ch{padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--mute)}
+.ch.now{color:var(--blue2);background:#F5F9FF}
+.before img{width:100%;display:block}
+.before .note{padding:14px 16px;color:var(--ink2);font-size:15px;border-top:1px solid var(--line)}
+.before .note b{color:#B42318}
+/* simulator */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1}
+.in{padding:16px 18px;border-right:1px solid var(--line)}
+.out{padding:16px 18px;background:#FCFCFD}
+.grp{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.grp:first-child{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:14px;color:var(--ink2)}
+.row input{width:112px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter,sans-serif;text-align:right;color:var(--ink)}
+.row input:focus{outline:2px solid var(--sky);border-color:var(--blue)}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1}
+.bigl{font-size:13px;color:var(--mute);margin-bottom:12px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:10px 0 12px;background:var(--bg)}
+.bar span{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.btn{display:block;text-align:center;background:var(--blue2);color:#fff;border-radius:10px;padding:11px;font-weight:600;margin-top:14px;text-decoration:none}
+.fine{font-size:11.5px;color:var(--mute);margin-top:8px}
+section{padding:58px 0 0}
+h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.025em;line-height:1.12;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:760px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--bg);border-radius:18px;padding:20px}
+.box h3{margin:0 0 6px;font-size:18px}.box p{margin:0;color:var(--mute);font-size:15px}
+.box .n{font-weight:800;color:var(--blue);font-size:13px;letter-spacing:.06em}
+.offer{margin-top:58px;background:var(--ink);color:#fff;border-radius:26px;padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.offer h2{color:#fff}.offer p{color:#D0D5DD;margin:0}.offer li{color:#F2F4F7;padding:6px 0}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:980px){.ba,.offer{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
+@media(max-width:620px){.sim{grid-template-columns:1fr}.in{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<div class="wrap"><nav><span class="logo"><i></i>CapQuest</span><span class="by">concept by Dhruv Paleja</span></nav></div>
+
+<div class="hero"><div class="wrap">
+<span class="tag">Built for capquest.io · works right now</span>
+<h1>Every founder raising asks one thing: <span>"how much do I keep?"</span> Now capquest.io answers it in 10 seconds.</h1>
+<p class="lede">Today the only way to see CapQuest work is to book a demo. This free round simulator gives founders the answer first, then hands them to CapQuest to model the real thing.</p>
+
+<div class="ba">
+<div class="card before">
+<div class="ch"><span>Before · capquest.io today</span><span>demo-gated</span></div>
+<img src="before.png" alt="capquest.io homepage on 5 December 2026">
+<div class="note">No pricing page, no free tool, no blog. A founder's only next step is <b>"Book a demo"</b>.</div>
+</div>
+
+<div class="card">
+<div class="ch now"><span>After · free round simulator</span><span>try it ↓</span></div>
+<div class="sim">
+<div class="in">
+<div class="grp">Today</div>
+<div class="row">Founder shares<input id="f" value="9,000,000"></div>
+<div class="row">Option pool shares<input id="p0" value="1,000,000"></div>
+<div class="grp">SAFEs (post-money cap)</div>
+<div class="row">SAFE 1 amount $<input id="s1" value="500,000"></div>
+<div class="row">SAFE 1 cap $<input id="c1" value="8,000,000"></div>
+<div class="row">SAFE 2 amount $<input id="s2" value="250,000"></div>
+<div class="row">SAFE 2 cap $<input id="c2" value="10,000,000"></div>
+<div class="grp">Priced round</div>
+<div class="row">Pre-money $<input id="v" value="16,000,000"></div>
+<div class="row">Raising $<input id="r" value="4,000,000"></div>
+<div class="row">Pool after round %<input id="pp" value="10"></div>
+</div>
+<div class="out">
+<div class="big" id="keep">–</div>
+<div class="bigl">founders own after the round</div>
+<div class="bar" id="bar"></div>
+<table id="tbl"></table>
+<a class="btn" href="https://capquest.io/book-demo">Model your real cap table in CapQuest</a>
+<div class="fine">Illustrative: post-money SAFEs convert at their cap; pool top-up comes out of the pre-money. Not legal or tax advice.</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+
+<div class="wrap">
+<section>
+<h2>Why a free tool beats another demo button</h2>
+<p class="sub">Founders look for this answer weeks before they buy software. Whoever answers it first gets the demo.</p>
+<div class="g3">
+<div class="box"><span class="n">01 · DEMAND</span><h3>Founders search for it</h3><p>"Dilution calculator", "SAFE conversion calculator", "option pool shuffle". Today capquest.io doesn't appear for any of them because it has no page about them.</p></div>
+<div class="box"><span class="n">02 · PROOF</span><h3>It shows the product</h3><p>The simulator is a slice of your Scenario Modelling feature. Founders feel what CapQuest does before talking to sales.</p></div>
+<div class="box"><span class="n">03 · PIPELINE</span><h3>It hands off warm leads</h3><p>"Save this scenario" can create a CapQuest trial with their numbers already in, so the demo starts with their own cap table.</p></div>
+</div>
+</section>
+
+<div class="offer">
+<div><h2>Happy to build the real version with your team</h2><p>I'd put this on capquest.io in your React app, add SAFE discounts, pro-rata and convertible notes, and wire "Save scenario" into onboarding. Then a handful of landing pages around it (Dubai ESOP, DIFC/ADGM share classes, SAFE vs convertible) so founders find it.</p></div>
+<ul><li>Week 1: simulator live on capquest.io</li><li>Week 2: "Save scenario" → trial signup</li><li>Week 3: landing pages around it</li></ul>
+</div>
+<p style="color:var(--mute);margin-top:26px"><b style="color:var(--ink)">Dhruv Paleja</b> · 5 years shipping across stacks (TypeScript/React/Next.js, Node/NestJS, Python). Built Soul Yatri's backend: NestJS API, 157 Prisma models, WhatsApp automation, an MCP server. Remote, can start now. <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></p>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with CapQuest. Numbers in the simulator are sample inputs. Homepage screenshot taken 5 December 2026.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>+String($(id).value).replace(/[^0-9.]/g,'')||0;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const pct=x=>(x*100).toFixed(1)+'%';
+function calc(){
+  const F=num('f'),P0=num('p0'),V=num('v'),R=num('r'),p=num('pp')/100;
+  const C0=F+P0;
+  const safes=[[num('s1'),num('c1')],[num('s2'),num('c2')]].filter(s=>s[0]>0&&s[1]>0);
+  const s=safes.reduce((a,[amt,cap])=>a+amt/cap,0);
+  const S=s<1?s*C0/(1-s):0;
+  const X=C0+S, k=(V+R)/V;
+  let Pn=(p*X*k-P0)/(1-p*k); if(!(Pn>0))Pn=0;
+  const pre=X+Pn, price=V/pre, N=R/price, T=pre+N;
+  const rows=[['Founders',F,'#146EF5'],['Option pool',P0+Pn,'#C9B3FD'],['SAFE holders',S,'#F79009'],['New investors',N,'#12B76A']];
+  $('keep').textContent=pct(F/T);
+  $('bar').innerHTML=rows.map(r=>`<span style="width:${r[1]/T*100}%;background:${r[2]}"></span>`).join('');
+  $('tbl').innerHTML='<tr><th>Holder</th><th>Shares</th><th>Own</th></tr>'+rows.map(r=>`<tr><td><span class="dot" style="background:${r[2]}"></span>${r[0]}</td><td>${fmt(r[1])}</td><td>${pct(r[1]/T)}</td></tr>`).join('')+`<tr><td><b>Price / share</b></td><td colspan="2"><b>$${price.toFixed(4)}</b></td></tr>`;
+}
+document.querySelectorAll('.in input').forEach(i=>{i.addEventListener('input',calc);i.addEventListener('blur',()=>{const v=num(i.id);if(i.id!=='pp')i.value=fmt(v)})});
+calc();
+</script>
+</body></html>
